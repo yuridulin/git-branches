@@ -1,0 +1,277 @@
+{
+  "name": "git-branches",
+  "displayName": "Git Branches",
+  "description": "Ветки Git в Source Control: дерево локальных и удалённых веток, upstream, ahead/behind, merge, push и сравнение.",
+  "version": "0.1.0",
+  "publisher": "udulin",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "branch",
+    "branches",
+    "scm",
+    "source control"
+  ],
+  "activationEvents": [
+    "onView:gitBranches.branches"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "gitBranches.branches",
+          "name": "Ветки",
+          "icon": "$(git-branch)",
+          "contextualTitle": "Git Branches"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "gitBranches.branches",
+        "contents": "Нет открытых Git-репозиториев.\n[Открыть репозиторий](command:git.openRepository)\n[Обновить](command:gitBranches.refresh)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "gitBranches.refresh",
+        "title": "Обновить",
+        "category": "Ветки",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitBranches.fetchAll",
+        "title": "Fetch All",
+        "category": "Ветки",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitBranches.createBranch",
+        "title": "Создать ветку…",
+        "category": "Ветки",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitBranches.checkout",
+        "title": "Переключиться…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.merge",
+        "title": "Слить в текущую…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.mergeFf",
+        "title": "Слить в текущую (--ff-only)…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.push",
+        "title": "Отправить…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.pushTo",
+        "title": "Отправить в…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.rename",
+        "title": "Переименовать…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.delete",
+        "title": "Удалить…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.setUpstream",
+        "title": "Указать upstream…",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.unsetUpstream",
+        "title": "Снять upstream",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.copyName",
+        "title": "Скопировать имя",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.compareWithHead",
+        "title": "Сравнить с HEAD",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.compareSelected",
+        "title": "Сравнить выбранные ветки",
+        "category": "Ветки"
+      },
+      {
+        "command": "gitBranches.fetchRemote",
+        "title": "Fetch",
+        "category": "Ветки",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitBranches.showOutput",
+        "title": "Показать журнал Git Branches",
+        "category": "Ветки"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitBranches.refresh",
+          "when": "view == gitBranches.branches",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitBranches.createBranch",
+          "when": "view == gitBranches.branches",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitBranches.fetchAll",
+          "when": "view == gitBranches.branches",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitBranches.checkout",
+          "when": "view == gitBranches.branches && (viewItem == localBranch || viewItem == localBranch.upstream)",
+          "group": "1_checkout@1"
+        },
+        {
+          "command": "gitBranches.checkout",
+          "when": "view == gitBranches.branches && viewItem == remoteBranch",
+          "group": "1_checkout@1"
+        },
+        {
+          "command": "gitBranches.createBranch",
+          "when": "view == gitBranches.branches && viewItem =~ /^(localBranch|remoteBranch|tag|head)/",
+          "group": "2_create@1"
+        },
+        {
+          "command": "gitBranches.merge",
+          "when": "view == gitBranches.branches && viewItem =~ /^(localBranch|remoteBranch|tag)/",
+          "group": "3_merge@1"
+        },
+        {
+          "command": "gitBranches.mergeFf",
+          "when": "view == gitBranches.branches && viewItem =~ /^(localBranch|remoteBranch|tag)/",
+          "group": "3_merge@2"
+        },
+        {
+          "command": "gitBranches.push",
+          "when": "view == gitBranches.branches && viewItem =~ /^localBranch/",
+          "group": "4_push@1"
+        },
+        {
+          "command": "gitBranches.pushTo",
+          "when": "view == gitBranches.branches && viewItem =~ /^localBranch/",
+          "group": "4_push@2"
+        },
+        {
+          "command": "gitBranches.setUpstream",
+          "when": "view == gitBranches.branches && viewItem =~ /^localBranch/",
+          "group": "5_tracking@1"
+        },
+        {
+          "command": "gitBranches.unsetUpstream",
+          "when": "view == gitBranches.branches && viewItem =~ /^localBranch.*upstream$/",
+          "group": "5_tracking@2"
+        },
+        {
+          "command": "gitBranches.rename",
+          "when": "view == gitBranches.branches && viewItem =~ /^localBranch/",
+          "group": "6_modify@1"
+        },
+        {
+          "command": "gitBranches.delete",
+          "when": "view == gitBranches.branches && (viewItem == localBranch || viewItem == localBranch.upstream)",
+          "group": "6_modify@2"
+        },
+        {
+          "command": "gitBranches.copyName",
+          "when": "view == gitBranches.branches && viewItem =~ /^(localBranch|remoteBranch|tag)/",
+          "group": "7_copy@1"
+        },
+        {
+          "command": "gitBranches.compareWithHead",
+          "when": "view == gitBranches.branches && viewItem =~ /^(localBranch|remoteBranch|tag)/",
+          "group": "8_compare@1"
+        },
+        {
+          "command": "gitBranches.compareSelected",
+          "when": "view == gitBranches.branches && listMultiSelection && viewItem =~ /^(localBranch|remoteBranch|tag)/",
+          "group": "8_compare@2"
+        },
+        {
+          "command": "gitBranches.fetchRemote",
+          "when": "view == gitBranches.branches && viewItem == remoteGroup",
+          "group": "1_fetch@1"
+        },
+        {
+          "command": "gitBranches.fetchRemote",
+          "when": "view == gitBranches.branches && viewItem == remoteGroup",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitBranches.fetchAll",
+          "when": "view == gitBranches.branches && viewItem == remoteGroup",
+          "group": "1_fetch@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ветки Git",
+      "properties": {
+        "gitBranches.confirmDestructive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Подтверждать удаление ветки и force-delete."
+        },
+        "gitBranches.fetchPrune": {
+          "type": "boolean",
+          "default": true,
+          "description": "Добавлять --prune к fetch."
+        },
+        "gitBranches.showTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Показывать группу тегов."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "check-types": "tsc --noEmit",
+    "test": "node esbuild.mjs --tests && node --test out-test/parse.test.js out-test/repo.test.js",
+    "package": "npm run check-types && node esbuild.mjs --production",
+    "vsix": "npx @vscode/vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.3"
+  }
+}
